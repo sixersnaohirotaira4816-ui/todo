@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <h1 class="app-title">TODO</h1>
+      <span class="badge" id="activeCount"></span>
+    </header>
+
+    <section class="input-section">
+      <div class="input-row">
+        <input
+          type="text"
+          id="taskInput"
+          class="input-text"
+          placeholder="新しいタスクを入力..."
+          autocomplete="off"
+          maxlength="200"
+        >
+        <button id="addBtn" class="btn-primary">追加</button>
+      </div>
+      <div class="input-meta">
+        <label class="meta-label">
+          <span>期限</span>
+          <input type="date" id="dueDateInput" class="input-date">
+        </label>
+        <label class="meta-label">
+          <span>優先度</span>
+          <select id="priorityInput" class="input-select">
+            <option value="">なし</option>
+            <option value="high">高</option>
+            <option value="medium">中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <nav class="filter-bar">
+      <button class="tab active" data-filter="all">すべて</button>
+      <button class="tab" data-filter="active">未完了</button>
+      <button class="tab" data-filter="completed">完了済み</button>
+    </nav>
+
+    <ul class="task-list" id="taskList"></ul>
+
+    <footer class="app-footer">
+      <span id="footerInfo" class="footer-info"></span>
+      <button id="clearBtn" class="btn-ghost">完了済みを削除</button>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
